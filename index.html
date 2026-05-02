@@ -1,0 +1,478 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width , initial-scale=1.0">
+    <title>Handmade Sarling</title>
+    <meta name="description" content="this is my personnel web">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+        body{background: linear-gradient(135deg,#f8f9fa 0% ,#e8f5e9 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2c3e50;
+line-height: 1.8;
+padding: 20px;
+}
+h1{
+    color: #1a5f5a;
+    text-align: center;
+    font-size: 2.5rem;
+    margin: 30px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid #a8d8b9;
+    padding-bottom: 15px;
+    position: relative;
+}
+h1::after{
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f8f9fa;
+    padding: 0 10px;
+}
+h2{
+     color: #16a085;
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 40px 0 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+h2 i{
+    color: #f39c12;
+    font-size: 1.3rem;
+}
+h3{
+     color: #27ae60;
+    text-align: center;
+    font-size: 1.4rem;
+    margin: 30px 0 15px;
+    background: linear-gradient( to right,#9dcca1,#fff);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border-right: 4px solid #16a085;
+    box-shadow: 0 2px 8px rgba(22, 160, 133, 0.15);
+}
+p{
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 10PX 0;
+    color: #444;
+}
+strong{
+    color: #1a5f5a;
+    font-weight: 600;
+}
+.gallery-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
+    margin: 20px auto;
+    max-width: 1200px;
+    padding: 0 10px ;
+}
+.gallery-item{
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(22,160,133,0.2);
+    transition: all 0.3s ease;
+    background: white;
+    padding: 8px;
+    border: solid #e8f5e9;
+}
+.gallery-item:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(22, 160, 133, 0.35);
+}
+.gallery-item img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+    display: block;
+}
+.gallery-item:hover img{
+    transform: scale(1.08);
+}
+.gallery-item::after{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(0);
+    background: rgba(22, 169, 133, 0.9);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    opacity: 1;
+}
+.gallery-item:hover::after{
+    transform: translate(-50%,-50%) scale(1);
+    opacity: 1;
+}
+.video-grid{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px auto;
+    max-width: 1000px;
+}
+
+a{
+    display: block;
+    background: linear-gradient(135deg,#d63384,#c2185b);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    margin: 20px auto;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(194, 24, 91, 0.4);
+}
+a:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(194, 24, 91, 0.6);
+    background: linear-gradient(135deg,#c2185b,#880e4f);
+}
+form{
+    background: white;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(214, 51, 132, 0.2);
+    border: 2px solid #ffc1d9;
+}
+form h1,form h2 {
+    color: #d63384;
+    border: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+form h1::after,form h2::after{
+    display: none;
+}
+label{
+    display: block;
+    margin: 15px 0 8px;
+    color: #880e4f;
+    font-weight: 600;
+    text-align: right;
+}
+input[type="text"],
+input[type="كلمة السر"],
+input[type="البريد الالكتروني"],
+input[type="العدد"],
+input[ type="tel"],
+select,
+textarea{
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ffc1d9;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border - color ;
+}
+input:focus,
+select:focus,
+textarea:focus{
+    outline: none;
+    border-color: #d63384;
+    background: white;
+}
+input[type = "color"] {
+    width: 60px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+input[type = "file"]{
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+}
+input[type = "submit"], input[type = "reset"]{
+    background: linear-gradient(#d63384,#c2185b);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px 5px 0 0;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ;
+}
+input[type = "sumit"]:hover ,input[type = "reset"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(194, 24, 91, 0.5);
+}
+input[type = "reset"] {
+    background: #757575;
+}
+audio{
+    display: block;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 400px;
+}
+.info-section{
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border-right: 4px solid #d63384;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+@media ( max-width:768px){
+    h1{font-size: 1.8rem;}
+    h2{font-size: 1.4rem;}
+    h3{font-size: 1.2rem;}
+    img,video {
+        width: 100%; height: auto;
+    }
+    form{
+        padding: 20px; margin: 20px 10px;
+    }
+}
+@keyframes fadeIn {
+    from{
+        opacity: 0; transform: translateY(20px);
+    }
+    to{
+        opacity: 1; transform: translateY(0);
+    }
+}
+h1,h2,h3,.info-section{
+    animation: fadeIn 0.6s ease-out
+}
+    </style>
+    </head>
+    <body>
+        <h1 align="center">HANDMADE SARLING</h1>
+        <p align="center" > 
+           <strong><br align ="center"> نحن في SARLING <br>
+            متخصصون في تصميم وبيع باقات الورد الستان او الصناعي 
+            <br align="center"> نحن نسعي لتقديم اجمل وافخم باقات الورد لعملائنا الكرام مع الحرص علي الجودة والتميز في كل تفاصيلنا 
+            <br align="center"> حيث اننا نهدف الي ان نكون الخيار الاول لعملاء باقات الورد 
+            <br align="center">من خلال نقديم تصاميم فريدة ومبتكره وخدمة عملاء متميزة وتوصيل سريع وموثوق
+            </strong>
+        </p>
+       <h2 align="center">خدماتنا </h2>
+
+    <p  align="center"> <strong > 1) تصميم باقات الورد حسب الطلب وحسن تقديم خدمة سلسه للعملاء
+    <br align="center"> 2) التوصيل لجميع المحافظات 
+    </strong >
+        </p>
+        <br>
+        <h3  align="center">باقات ورد ستان </h3> 
+         <img src="images/IMG-20250921-WA0025.jpg" height="300" width="200">
+          <img src="images/IMG-20250929-WA0144.jpg" height="300" width="200">
+           <img src="images/IMG-20251220-WA0064.jpg" height="300" width="200">
+            <img src="images/IMG-20251225-WA0322.jpg" height="300" width="200"> 
+             <img src="images/IMG-20251225-WA0012.jpg" height="300" width="200">
+              <img src="images/IMG-20251122-WA0199.jpg" height="300" width="200">
+    <br>
+<h3  align="center">باقات ورد فوم </h3>
+   <img src="images/IMG-20251025-WA0084.jpg" height="300" width="200">
+      <img src="images/IMG-20251030-WA0009.jpg" height="300" width="200">
+         <img src="images/WhatsApp Image 2026-01-10 at 11.09.19 PM.jpeg" height="300" width="200">
+            <img src="images/WhatsApp Image 2026-01-10 at 11.11.22 PM.jpeg" height="300" width="200">
+               <img src="images/WhatsApp Image 2026-01-10 at 11.11.23 PM.jpeg" height="300" width="200">
+                  <img src="images/IMG-20251007-WA0062.jpg" height="300" width="200">
+                   <br>
+        <h3  align="center">باقات ورد صناعي  </h3> 
+         <img src="images/IMG-20251015-WA0002.jpg" height="300" width="200">
+          <img src="images/IMG-20251015-WA0001.jpg" height="300" width="200">
+           <img src="images/e52f80aecb4034eda59d33a84e69ce6a.jpg" height="300" width="200">
+            <img src="images/88350d951500d16f8424f7c6405738b4.jpg" height="300" width="200"> 
+             <img src="images/33426c364da811583b8eba4be8f06c52.jpg" height="300" width="200">
+              <img src="images/IMG-20251128-WA0087.jpg" height="300" width="200">
+    <br>
+<br>
+<h3  align="center">باقات شخصيات نيون </h3>
+<img src="images/WhatsApp Image 2026-01-10 at 11.27.15 PM.jpeg" height="300" width="200">
+<img src="images/WhatsApp Image 2026-01-10 at 11.27.15 PM (2).jpeg" height="300" width="200">
+<img src="images/WhatsApp Image 2026-01-10 at 11.27.15 PM (1).jpeg" height="300" width="200">
+<img src="images/IMG-20251007-WA0069.jpg" height="300" width="200">
+<img src="images/IMG-20251007-WA0057.jpg" height="300" width="200">
+<img src="images/IMG-20251127-WA0200.jpg" height="300" width="200">
+<br>
+<h3  align="center">باقات العيدية  </h3>
+<img src="images/IMG-20251114-WA0160.jpg" height="300" width="200">
+<img src="images/IMG-20251224-WA0330.jpg" height="300" width="200">
+<img src="images/IMG-20251114-WA0159.jpg" height="300" width="200">
+<img src="images/IMG-20251114-WA0156.jpg" height="300" width="200">
+<img src="images/IMG-20251114-WA0162.jpg" height="300" width="200">
+<img src="images/IMG-20251114-WA0158.jpg" height="300" width="200">
+<br>
+<h3  align="center">باقات صور تذكارية</h3> 
+<img src="images/IMG-20251127-WA0099.jpg" height="300" width="200">
+<img src="images/IMG-20251224-WA0064.jpg" height="300" width="200">
+<img src="images/ad40943007b5ccb1b634aa05d9682875.jpg" height="300" width="200">
+<img src="images/IMG-20250824-WA0023.jpg" height="300" width="200">
+<img src="images/IMG-20251224-WA0065.jpg" height="300" width="200">
+<img src="images/IMG-20251224-WA0063.jpg" height="300" width="200">
+<br> 
+<h3  align="center">باقات متنوعة الاشكال والخامات للزفاف </h3>
+<img src="images/IMG-20251130-WA0375.jpg" height="300" width="200">
+<img src="images/IMG-20251130-WA0376.jpg" height="300" width="200">
+<img src="images/IMG-20251130-WA0377.jpg" height="300" width="200">
+<img src="images/IMG-20251130-WA0378.jpg" height="300" width="200">
+<img src="images/IMG-20251201-WA0046.jpg" height="300" width="200">
+<img src="images/WhatsApp Image 2025-12-27 at 11.15.13 PM.jpeg" height="300" width="200">
+<br>
+<h3 align="center" >بعض من منتجاتنا </h3>
+<video controls width="200" height="400" autoplay loop muted>
+<source src="ved.mp3/WhatsApp Video 2025-12-27 at 11.03.59 PM.mp4" type="video/mp4" >
+<source src="ved.mp3/WhatsApp Video 2025-12-27 at 11.03.59 PM.mp4" type="video/ogg" >
+<source src="ved.mp3/WhatsApp Video 2025-12-27 at 11.03.59 PM.mp4" type="video/webm" >
+</video>
+<video controls width="200" height="400" autoplay loop muted>
+<source src="ved.mp3/بلي.mp4" type="video/mp4" >
+<source src="ved.mp3/بلي.mp4" type="video/ogg" >
+<source src="ved.mp3/بلي.mp4" type="video/webm" >
+</video>
+<video controls width="200" height="400" autoplay loop muted>
+<source src="ved.mp3/unique__flowers__ - 7622789793461685525.mp4" type="video/mp4" >
+<source src="ved.mp3/unique__flowers__ - 7622789793461685525.mp4" type="video/ogg" >
+<source src="ved.mp3/unique__flowers__ - 7622789793461685525.mp4" type="video/webm" >
+</video>
+<video controls width="200" height="400" autoplay loop muted>
+<source src="ved.mp3/Download (12).mp4" type="video/mp4" >
+<source src="ved.mp3/Download (12).mp4" type="video/ogg" >
+<source src="ved.mp3/Download (12).mp4" type="video/webm" >
+</video>
+<video controls width="200" height="400" autoplay loop muted>
+<source src="ved.mp3/Download (7).mp4" type="video/mp4" >
+<source src="ved.mp3/Download (7).mp4" type="video/ogg" >
+<source src="ved.mp3/Download (7).mp4" type="video/webm" >
+</video>
+<video controls width="200" height="400" autoplay loop muted>
+<source src="ved.mp3/Download (10).mp4" type="video/mp4" >
+<source src="ved.mp3/Download (10).mp4" type="video/ogg" >
+<source src="ved.mp3/Download (10).mp4" type="video/webm" >
+</video>
+<br>
+<div class="info-sectiob">
+<h3  align="center"> معلومات عنا  </h3>
+<strong>
+  <p align="center">  نحن في  (SARLING)  
+    <br align="center">متخصصون في تصميم وبيع باقات الورد بانواعها 
+<br  align="center"> نسعي لتقديم اجمل وافخم باقات الورد لعملائنا الكرام <br>مع الحرص علي الجودة والتميز في كل تفاصيلنا 
+</strong>
+</p>
+</div>
+<div class="info-sectiob">
+<h3  align="center"> مضموننا</h3>
+<strong>
+<p  align="center">نهدف ان نكون الخيار الاول لعملائنا من خلال تقديم تصاميم فريدة ومبتكرة 
+<br  align="center">   وخدمة عملاء متميزة وتوصيل سريع وموثوق
+</p>
+</strong>
+</div>
+<div class="info-sectiob">
+<h3   align="center">قيمنا </h3>
+<strong>
+<p   align="center">
+    <br align="center"> الجودة : نحن ملتزمون بتقديم باقات الورد ذات جودة عالية 
+    <br align="center"> التميز : نسعي لتقديم تصاميم فريدة وجديدة لعملائنا 
+    <br align="center">العملاء : نهتم بعملائنا ونسعي لارضائهم في كل تفاصيلنا
+</p>
+</strong>
+</div>
+ <a href="https://www.facebook.com/profile.php?id=61568573774663"target="_blank" title="go to facebook">اضغط هنا للتواصل معنا علي فيسبوك</a>
+<br>
+<h1>اهلا بك في عالم الابتكار</h1>
+<form action="SARLING.VER" method="post">
+ <label> اسم المستخدم *</label>
+ <input type="text"required placeholder="اسم المستخدم"   >
+ <br>
+ <label> كلمة السر *</label>
+ <input type="password" required placeholder="كلمة السر"  minlength="4" maxlength="8">
+ <br>
+  <label>البريد الالكتروني*</label>
+ <input type="البريد الالكتروني"  >
+ <br>
+ <label>اختر لون الورود*</label>
+<input type="الوان ">
+<br> 
+<label>العدد</label>
+<input type="number" min="0" max="100" step="1" value="0">
+<br>
+<label>الكمية</label>
+<input type="number" min="0" max="100" step="1" value="0">
+<br>
+<label for ="SM"> اختر لون الغلاف </label>
+<br>
+<select name="cover color" id="CC" multiple>
+<optgroup label="اختر لون">
+<option value= "نموذج رقم1" >احمر</option>
+<option value= "نموذج رقم 2" >برتقالي</option>
+<option value= "نموذج رقم 3" >اخضر</option>
+<option value= "نموذج رقم 4" >ازرق</option>
+<option value= "نموذج رقم 5"  >اصفر</option>
+<option value= "نموذج رقم 6"  >اسود</option>
+<option value= "نموذج رقم7" >ابيض</option>
+<option value= "نموذج رقم8" >وردي</option>
+<option value= "نموذج رقم 9"  >رمادي</option>
+</optgroup>
+</select>
+<label>نوع الباقة </label>
+<select name="bouqueetType" id="bouqueetType">
+    <option value="satin">ستان</option>
+    <option value="foam">فوم</option>
+    <option value="artificial">صناعي</option>
+    <option value="neon">نيون</option>
+    <option value="wedding">زفاف</option>
+</select>
+<h2>اكتب تفاصيل طلبك </h2>
+<textarea name="subject" cols="35" rows="5" placeholder="اكتب كل التفاصيل هنا  ... مثلا: اللون المفضل - المناسبة -الخ......"></textarea> 
+<br>
+<label for="UP"> ارفق صورة (اختياري)</label>
+<input type="file" name="attachment" accept="image/*">
+<br>
+<input type="SUBMIT" value="ارسال الطلب">
+<input type="RESET" value="اعادة">
+</form>
+<br>
+ <p align="center" >
+    <br>
+<img src="images/file_00000000d77461fa913c8a9d4f8ac905.png" height="350" width="350">
+</p>
+<br>
+<strong>
+<h3 align="center">
+    <em>
+<q>سارلنغ ..... حيث تبدا الفكرة بهدوء وتكتمل بثقه 
+</q>
+    </em>
+</h3>
+</strong>
+<audio controls>
+    <source src="ved.mp3/WhatsApp Audio 2026-01-12 at 12.06.20 PM.mpeg" type="audio/mpge">
+    <source src="ved.mp3/WhatsApp Audio 2026-01-12 at 12.06.20 PM.mpeg" type="audio/ogg">
+    <source src="ved.mp3/WhatsApp Audio 2026-01-12 at 12.06.20 PM.mpeg" type="audio/wav" متصفحك لا يدعم تشغيل الصوت>
+</audio>
+</body>
+</html>
+
